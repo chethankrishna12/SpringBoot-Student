@@ -18,6 +18,7 @@ import com.jsp.SpringBoot_Student.repository.StudentRepository;
 import com.jsp.SpringBoot_Student.service.EmailService;
 import com.jsp.SpringBoot_Student.service.StudentService;
 import com.jsp.SpringBoot_Student.util.OtpUtil;
+import com.jsp.SpringBoot_Student.util.ResponseStructure;
 
 import jakarta.validation.Valid;
 
@@ -33,8 +34,13 @@ public class StudentController {
 
 
 	@PostMapping("/save")
-	public Student saveStudent(@Valid @RequestBody Student student) {
-		return service.save(student);
+	public ResponseStructure<Student> saveStudent(@Valid @RequestBody Student s) {
+		Student student= service.save(s);
+		ResponseStructure<Student> rs=new ResponseStructure<>();
+		rs.setStatus(201);
+		rs.setData(student);
+		rs.setMsg("Data Inserted");
+		return rs;
 	}
 	
 	@GetMapping("/verify/{id}/{otp}")
